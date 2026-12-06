@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
-  ChevronDown,
   HeartHandshake,
   MessageSquareText,
   MessageCircle,
@@ -125,7 +124,7 @@ export default function Confirmacion() {
   const [nombreInvitado, setNombreInvitado] = useState("");
   const [mensajeInvitado, setMensajeInvitado] = useState("");
   const [asistencia, setAsistencia] = useState("");
-  const [invitados, setInvitados] = useState(1);
+  const [invitados, setInvitados] = useState("");
   const [error, setError] = useState("");
 
   // ==========================================
@@ -135,6 +134,10 @@ export default function Confirmacion() {
   const seleccionarAsistencia = (opcion) => {
     setAsistencia(opcion);
     setError("");
+
+    if (opcion === "No podré asistir") {
+      setInvitados("");
+    }
   };
 
   // ==========================================
@@ -154,18 +157,27 @@ export default function Confirmacion() {
       return;
     }
 
+    // VALIDAR NÚMERO DE ASISTENTES
+
     if (
       asistencia === "Sí asistiré" &&
-      (!Number.isInteger(invitados) || invitados < 1)
+      (
+        !Number.isSafeInteger(Number(invitados)) ||
+        Number(invitados) < 1
+      )
     ) {
-      setError("Selecciona un número válido de invitados.");
+      setError("Escribe un número válido de asistentes.");
       return;
     }
 
     setError("");
 
     const totalInvitados =
-      asistencia === "Sí asistiré" ? invitados : 0;
+      asistencia === "Sí asistiré"
+        ? Number(invitados)
+        : 0;
+
+    // MENSAJE DE WHATSAPP
 
     const mensaje = [
       "¡Hola Brenda y Ángel! 🤍",
@@ -238,8 +250,11 @@ export default function Confirmacion() {
         {/* ESQUINAS DECORATIVAS */}
 
         <Esquina className="left-1 top-1" />
+
         <Esquina className="right-1 top-1 rotate-90" />
+
         <Esquina className="bottom-1 right-1 rotate-180" />
+
         <Esquina className="bottom-1 left-1 -rotate-90" />
 
         {/* ======================================
@@ -301,6 +316,7 @@ export default function Confirmacion() {
 
         <motion.form
           onSubmit={enviarConfirmacion}
+          noValidate
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
@@ -360,6 +376,7 @@ export default function Confirmacion() {
                   placeholder="Escribe tu nombre"
                   value={nombreInvitado}
                   maxLength={60}
+                  required
                   onChange={(event) => {
                     setNombreInvitado(event.target.value);
                     setError("");
@@ -412,6 +429,7 @@ export default function Confirmacion() {
                   },
                 ].map((opcion) => {
                   const Icon = opcion.icon;
+
                   const seleccionado =
                     asistencia === opcion.titulo;
 
@@ -466,7 +484,8 @@ export default function Confirmacion() {
             </fieldset>
 
             {/* ==================================
-                NÚMERO DE INVITADOS
+                NÚMERO DE ASISTENTES
+                CAMPO ABIERTO
             ================================== */}
 
             <AnimatePresence>
@@ -492,11 +511,10 @@ export default function Confirmacion() {
                       htmlFor="numero-invitados"
                       className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#344B60]"
                       style={{
-                        fontFamily:
-                          "'Montserrat', sans-serif",
+                        fontFamily: "'Montserrat', sans-serif",
                       }}
                     >
-                      Número de invitados
+                      Número de asistentes
                     </label>
 
                     <div className="relative mt-3">
@@ -506,48 +524,40 @@ export default function Confirmacion() {
                         className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#B59A60]"
                       />
 
-                      <select
+                      <input
                         id="numero-invitados"
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]+"
+                        autoComplete="off"
+                        placeholder="Escribe el número de personas"
                         value={invitados}
-                        onChange={(event) =>
-                          setInvitados(
-                            Number(event.target.value)
-                          )
-                        }
+                        required
+                        onChange={(event) => {
+                          const valor = event.target.value;
+
+                          // SOLO PERMITIR NÚMEROS ENTEROS
+
+                          if (/^\d*$/.test(valor)) {
+                            setInvitados(valor);
+                            setError("");
+                          }
+                        }}
                         className="
                           w-full
-                          appearance-none
                           border
                           border-[#B59A60]/70
                           bg-white
                           py-4
                           pl-12
-                          pr-12
+                          pr-4
                           text-xl
                           text-[#344B60]
                           outline-none
+                          transition-colors
+                          placeholder:text-[#344B60]/50
                           focus:border-[#344B60]
                         "
-                      >
-                        {[1, 2, 3, 4, 5, 6].map(
-                          (cantidad) => (
-                            <option
-                              key={cantidad}
-                              value={cantidad}
-                            >
-                              {cantidad}{" "}
-                              {cantidad === 1
-                                ? "persona"
-                                : "personas"}
-                            </option>
-                          )
-                        )}
-                      </select>
-
-                      <ChevronDown
-                        size={18}
-                        strokeWidth={1.4}
-                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#344B60]"
                       />
                     </div>
 
@@ -628,6 +638,7 @@ export default function Confirmacion() {
                   className="mt-5 flex items-center justify-center gap-2 text-center text-base text-[#A34F4F]"
                 >
                   <X size={17} />
+
                   {error}
                 </motion.p>
               )}
@@ -679,7 +690,7 @@ export default function Confirmacion() {
               Confirmar por WhatsApp
             </button>
 
-            {/* INSTRUCCIÓN */}
+            {/* INSTRUCCIONES */}
 
             <p className="mx-auto mt-4 max-w-sm text-center text-base leading-relaxed text-[#344B60]">
               Se abrirá WhatsApp con tu confirmación.
