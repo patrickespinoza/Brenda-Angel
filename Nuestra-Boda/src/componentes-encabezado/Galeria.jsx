@@ -1,188 +1,536 @@
-// NuestraHistoria.jsx
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import Carousel from "./carrusel";
 
+// ==========================================
+// PALETA CLÁSICO CELESTIAL
+// ==========================================
+
+const COLORES = {
+  perla: "#F5F2EB",
+  azul: "#87A9C4",
+  azulProfundo: "#344B60",
+  dorado: "#B59A60",
+  doradoClaro: "#E8D19A",
+};
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
+
 const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 35,
+    y: 25,
   },
   show: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 1,
+      duration: 0.9,
       ease: [0.22, 1, 0.36, 1],
     },
   },
 };
 
-export default function NuestraHistoria() {
+// ==========================================
+// DIVISOR DORADO
+// ==========================================
+
+function Divisor({ pequeno = false }) {
   return (
-    <motion.section
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      className="relative isolate w-full overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
+    <div
+      aria-hidden="true"
+      className="flex items-center justify-center gap-3"
     >
-      {/* FONDO */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(180deg,#F9F6F0_0%,#F1E9DF_100%)]" />
-
-      {/* LUZ SUAVE */}
-      <div className="pointer-events-none absolute -left-32 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-white/70 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[450px] w-[450px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
-
-      {/* TEXTURA DE PAPEL */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
-        }}
+      <span
+        className={`
+          h-px bg-[#B59A60]
+          ${pequeno ? "w-8 sm:w-12" : "w-14 sm:w-24"}
+        `}
       />
 
-      {/* DECORACIÓN BOTÁNICA IZQUIERDA */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-8 -left-12 h-64 w-52 text-[#A99886]/18 sm:h-80 sm:w-64"
-        viewBox="0 0 250 320"
-        fill="none"
+      <span
+        className="
+          h-[7px]
+          w-[7px]
+          rotate-45
+          bg-[#B59A60]
+        "
+      />
+
+      <span
+        className={`
+          h-px bg-[#B59A60]
+          ${pequeno ? "w-8 sm:w-12" : "w-14 sm:w-24"}
+        `}
+      />
+    </div>
+  );
+}
+
+// ==========================================
+// ESQUINAS ORNAMENTALES
+// ==========================================
+
+function Esquina({ className = "" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 60 60"
+      fill="none"
+      className={`
+        pointer-events-none
+        absolute
+        h-10 w-10
+        sm:h-14 sm:w-14
+        ${className}
+      `}
+    >
+      <path
+        d="M2 58 V2 H58"
+        stroke={COLORES.dorado}
+        strokeWidth="1.3"
+      />
+
+      <path
+        d="M9 43 V9 H43"
+        stroke={COLORES.dorado}
+        strokeWidth="0.8"
+      />
+
+      <path
+        d="M2 25 Q25 25 25 2"
+        stroke={COLORES.dorado}
+        strokeWidth="1.1"
+      />
+
+      <path
+        d="M9 19 Q19 19 19 9"
+        stroke={COLORES.dorado}
+        strokeWidth="0.8"
+      />
+
+      <rect
+        x="29"
+        y="5"
+        width="5"
+        height="5"
+        transform="rotate(45 31.5 7.5)"
+        fill={COLORES.dorado}
+      />
+
+      <rect
+        x="5"
+        y="29"
+        width="5"
+        height="5"
+        transform="rotate(45 7.5 31.5)"
+        fill={COLORES.dorado}
+      />
+    </svg>
+  );
+}
+
+// ==========================================
+// COMPONENTE NUESTRA HISTORIA
+// ==========================================
+
+export default function NuestraHistoria() {
+  return (
+    <section
+      className="
+        relative
+        isolate
+        w-full
+        overflow-hidden
+        bg-[#F5F2EB]
+        px-4
+        py-12
+        sm:px-8
+        sm:py-16
+        md:px-12
+        md:py-24
+      "
+      style={{
+        fontFamily: "'Cormorant Garamond', serif",
+      }}
+    >
+      {/* ======================================
+          MARCO PRINCIPAL
+      ====================================== */}
+
+      <div
+        className="
+          relative
+          mx-auto
+          w-full
+          max-w-6xl
+          border
+          border-[#B59A60]
+          px-4
+          py-12
+          sm:px-8
+          sm:py-16
+          md:px-12
+          md:py-20
+        "
       >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
+        {/* ======================================
+            ESQUINAS ORNAMENTALES
+        ====================================== */}
 
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-      </svg>
+        <Esquina className="left-1 top-1" />
 
-      {/* CONTENIDO */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
-        {/* ENCABEZADO */}
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <motion.div
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-white/35"
-            initial={{ opacity: 0, scale: 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
+        <Esquina className="right-1 top-1 rotate-90" />
+
+        <Esquina className="bottom-1 right-1 rotate-180" />
+
+        <Esquina className="bottom-1 left-1 -rotate-90" />
+
+        {/* ======================================
+            ENCABEZADO
+        ====================================== */}
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="
+            mx-auto
+            flex
+            max-w-3xl
+            flex-col
+            items-center
+            text-center
+          "
+        >
+          {/* CORAZÓN DORADO */}
+
+          <div
+            className="
+              flex
+              h-14
+              w-14
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-[#B59A60]
+              text-[#B59A60]
+              sm:h-16
+              sm:w-16
+            "
           >
             <Heart
-              size={18}
-              strokeWidth={1.35}
-              className="text-[#B89B5E]"
+              size={26}
+              strokeWidth={1.1}
             />
-          </motion.div>
+          </div>
 
-          <motion.p
-            className="mt-6 text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-          >
-            Un recorrido por nuestros recuerdos
-          </motion.p>
+          {/* SUBTÍTULO */}
 
-          <motion.h2
-            className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.9,
-              delay: 0.35,
-              ease: [0.22, 1, 0.36, 1],
+          <p
+            className="
+              mt-6
+              max-w-[280px]
+              text-[9px]
+              font-medium
+              uppercase
+              leading-relaxed
+              tracking-[0.25em]
+              text-[#344B60]
+              sm:max-w-none
+              sm:text-[11px]
+              sm:tracking-[0.35em]
+            "
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
             }}
           >
+            Un recorrido por nuestros recuerdos
+          </p>
+
+          {/* TÍTULO PRINCIPAL */}
+
+          <h2
+            className="
+              mt-4
+              text-[2.7rem]
+              font-normal
+              leading-none
+              text-[#344B60]
+              sm:text-5xl
+              md:text-6xl
+            "
+          >
             Nuestra historia
-          </motion.h2>
+          </h2>
 
-          <motion.div
-            className="mt-6 flex items-center gap-4"
-            initial={{ opacity: 0, scaleX: 0.7 }}
-            whileInView={{ opacity: 1, scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.45 }}
+          {/* DIVISOR DORADO */}
+
+          <div className="mt-6 sm:mt-8">
+            <Divisor />
+          </div>
+
+          {/* FRASE INTRODUCTORIA */}
+
+          <p
+            className="
+              mx-auto
+              mt-6
+              max-w-xl
+              px-2
+              text-lg
+              italic
+              leading-relaxed
+              text-[#344B60]
+              sm:text-xl
+              md:text-2xl
+            "
           >
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-            <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-          </motion.div>
+            Cada imagen guarda un instante, una sonrisa
+            y un recuerdo que nos trajo hasta aquí.
+          </p>
+        </motion.div>
 
-          <motion.p
-            className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-          >
-            Cada imagen guarda un instante, una sonrisa y un recuerdo que nos
-            trajo hasta aquí.
-          </motion.p>
-        </div>
+        {/* ======================================
+            CONTENEDOR DE LA GALERÍA
+        ====================================== */}
 
-        {/* CONTENEDOR DEL CARRUSEL */}
         <motion.div
-          className="relative mx-auto mt-14 w-full max-w-4xl"
-          initial={{ opacity: 0, y: 35, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.15,
+          }}
           transition={{
             duration: 1,
-            delay: 0.25,
+            delay: 0.15,
             ease: [0.22, 1, 0.36, 1],
           }}
+          className="
+            relative
+            mx-auto
+            mt-10
+            w-full
+            max-w-4xl
+            sm:mt-12
+            md:mt-14
+          "
         >
-          {/* SOMBRA */}
-          <div className="absolute inset-x-10 bottom-[-18px] h-16 rounded-full bg-[#6D5E52]/12 blur-2xl" />
+          {/* ======================================
+              MARCO DORADO DEL CARRUSEL
+          ====================================== */}
 
-          {/* MARCO PRINCIPAL */}
-          <div className="relative border border-[#C7A46A]/35 bg-white/35 p-3 shadow-[0_28px_85px_rgba(67,58,52,0.12)] backdrop-blur-sm sm:p-5 md:p-6">
+          <div
+            className="
+              relative
+              border
+              border-[#B59A60]
+              bg-[#F5F2EB]
+              p-3
+              sm:p-4
+              md:p-5
+            "
+          >
             {/* MARCO INTERIOR */}
-            <div className="pointer-events-none absolute inset-2 border border-[#B89B5E]/15 sm:inset-3" />
 
-            {/* ESQUINAS DECORATIVAS */}
-            <span className="pointer-events-none absolute left-2 top-2 h-7 w-7 border-l border-t border-[#B89B5E]/55 sm:left-3 sm:top-3" />
-            <span className="pointer-events-none absolute right-2 top-2 h-7 w-7 border-r border-t border-[#B89B5E]/55 sm:right-3 sm:top-3" />
-            <span className="pointer-events-none absolute bottom-2 left-2 h-7 w-7 border-b border-l border-[#B89B5E]/55 sm:bottom-3 sm:left-3" />
-            <span className="pointer-events-none absolute bottom-2 right-2 h-7 w-7 border-b border-r border-[#B89B5E]/55 sm:bottom-3 sm:right-3" />
+            <div
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                inset-[5px]
+                border
+                border-[#B59A60]
+                sm:inset-2
+              "
+            />
 
-            <div className="relative z-10 overflow-hidden bg-[#EEE6DC]">
+            {/* ESQUINA SUPERIOR IZQUIERDA */}
+
+            <span
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                left-1
+                top-1
+                h-6
+                w-6
+                border-l-2
+                border-t-2
+                border-[#B59A60]
+                sm:h-8
+                sm:w-8
+              "
+            />
+
+            {/* ESQUINA SUPERIOR DERECHA */}
+
+            <span
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                right-1
+                top-1
+                h-6
+                w-6
+                border-r-2
+                border-t-2
+                border-[#B59A60]
+                sm:h-8
+                sm:w-8
+              "
+            />
+
+            {/* ESQUINA INFERIOR IZQUIERDA */}
+
+            <span
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                bottom-1
+                left-1
+                h-6
+                w-6
+                border-b-2
+                border-l-2
+                border-[#B59A60]
+                sm:h-8
+                sm:w-8
+              "
+            />
+
+            {/* ESQUINA INFERIOR DERECHA */}
+
+            <span
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                bottom-1
+                right-1
+                h-6
+                w-6
+                border-b-2
+                border-r-2
+                border-[#B59A60]
+                sm:h-8
+                sm:w-8
+              "
+            />
+
+            {/* ======================================
+                CARRUSEL DE FOTOGRAFÍAS
+            ====================================== */}
+
+            <div
+              className="
+                relative
+                z-10
+                w-full
+                overflow-hidden
+                bg-[#F5F2EB]
+              "
+            >
               <Carousel />
             </div>
           </div>
         </motion.div>
 
-        {/* TEXTO FINAL */}
-        <motion.div
-          className="mx-auto mt-12 flex max-w-xl flex-col items-center text-center"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-        >
-          <span className="h-px w-16 bg-gradient-to-r from-transparent via-[#C7A46A] to-transparent" />
+        {/* ======================================
+            FRASE FINAL
+        ====================================== */}
 
-          <p className="mt-5 text-[9px] uppercase tracking-[0.38em] text-[#9E8E7B]">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="
+            mx-auto
+            mt-10
+            flex
+            max-w-xl
+            flex-col
+            items-center
+            text-center
+            sm:mt-12
+            md:mt-14
+          "
+        >
+          {/* ORNAMENTO */}
+
+          <Divisor pequeno />
+
+          {/* PRIMERA FRASE */}
+
+          <p
+            className="
+              mt-6
+              text-[9px]
+              font-medium
+              uppercase
+              leading-relaxed
+              tracking-[0.25em]
+              text-[#344B60]
+              sm:text-[11px]
+              sm:tracking-[0.3em]
+            "
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+            }}
+          >
             Y lo mejor de nuestra historia
           </p>
 
-          <p className="mt-3 font-serif text-xl italic text-[#433A34] sm:text-2xl">
+          {/* SEGUNDA FRASE */}
+
+          <p
+            className="
+              mt-4
+              text-[24px]
+              italic
+              leading-tight
+              text-[#344B60]
+              sm:text-[30px]
+              md:text-[34px]
+            "
+          >
             apenas está por comenzar
           </p>
+
+          {/* INICIALES DE LOS NOVIOS */}
+
+          <div
+            className="
+              mt-7
+              text-[45px]
+              leading-none
+              text-[#B59A60]
+              sm:text-[55px]
+            "
+            style={{
+              fontFamily: "'Pinyon Script', cursive",
+            }}
+          >
+            B & A
+          </div>
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 }

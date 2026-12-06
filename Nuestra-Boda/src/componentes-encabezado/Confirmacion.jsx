@@ -1,23 +1,30 @@
-// Confirmacion.jsx
-
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
   ChevronDown,
   HeartHandshake,
-  LoaderCircle,
   MessageSquareText,
-  Send,
+  MessageCircle,
   UserRound,
   UsersRound,
   X,
 } from "lucide-react";
 
+// ==========================================
+// CONFIGURACIÓN DE WHATSAPP
+// ==========================================
+
+const WHATSAPP = "528443206461";
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
+
 const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 35,
+    y: 30,
   },
   show: {
     opacity: 1,
@@ -29,194 +36,327 @@ const fadeUp = {
   },
 };
 
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbxklU9PTlqxkcu9pBUfWYhByQZ_7kJWuFENeeQhlEW-C6eh2cVbTK3z2AbMJiWVL1ME/exec";
+// ==========================================
+// ESQUINAS ORNAMENTALES
+// ==========================================
+
+function Esquina({ className = "" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 60 60"
+      fill="none"
+      className={`pointer-events-none absolute h-10 w-10 sm:h-14 sm:w-14 ${className}`}
+    >
+      <path
+        d="M2 58 V2 H58"
+        stroke="#B59A60"
+        strokeWidth="1.3"
+      />
+
+      <path
+        d="M9 43 V9 H43"
+        stroke="#B59A60"
+        strokeWidth="0.8"
+      />
+
+      <path
+        d="M2 25 Q25 25 25 2"
+        stroke="#B59A60"
+        strokeWidth="1.1"
+      />
+
+      <path
+        d="M9 19 Q19 19 19 9"
+        stroke="#B59A60"
+        strokeWidth="0.8"
+      />
+
+      <rect
+        x="29"
+        y="5"
+        width="5"
+        height="5"
+        transform="rotate(45 31.5 7.5)"
+        fill="#B59A60"
+      />
+
+      <rect
+        x="5"
+        y="29"
+        width="5"
+        height="5"
+        transform="rotate(45 7.5 31.5)"
+        fill="#B59A60"
+      />
+    </svg>
+  );
+}
+
+// ==========================================
+// DIVISOR DORADO
+// ==========================================
+
+function Divisor({ pequeno = false }) {
+  return (
+    <div className="flex items-center justify-center gap-3">
+      <span
+        className={`h-px bg-[#B59A60] ${
+          pequeno ? "w-8" : "w-14 sm:w-24"
+        }`}
+      />
+
+      <span className="h-[7px] w-[7px] rotate-45 bg-[#B59A60]" />
+
+      <span
+        className={`h-px bg-[#B59A60] ${
+          pequeno ? "w-8" : "w-14 sm:w-24"
+        }`}
+      />
+    </div>
+  );
+}
+
+// ==========================================
+// COMPONENTE PRINCIPAL
+// ==========================================
 
 export default function Confirmacion() {
   const [nombreInvitado, setNombreInvitado] = useState("");
   const [mensajeInvitado, setMensajeInvitado] = useState("");
   const [asistencia, setAsistencia] = useState("");
   const [invitados, setInvitados] = useState(1);
-
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [enviado, setEnviado] = useState(false);
+
+  // ==========================================
+  // SELECCIONAR ASISTENCIA
+  // ==========================================
 
   const seleccionarAsistencia = (opcion) => {
     setAsistencia(opcion);
     setError("");
   };
 
-  const enviarConfirmacion = async () => {
-    if (loading) return;
+  // ==========================================
+  // ENVIAR CONFIRMACIÓN POR WHATSAPP
+  // ==========================================
 
-    if (!nombreInvitado.trim() || !asistencia) {
-      setError("Escribe tu nombre y selecciona una opción de asistencia.");
+  const enviarConfirmacion = (event) => {
+    event.preventDefault();
+
+    if (!nombreInvitado.trim()) {
+      setError("Por favor, escribe tu nombre y apellido.");
       return;
     }
 
-    if (invitados < 1) {
+    if (!asistencia) {
+      setError("Selecciona una opción de asistencia.");
+      return;
+    }
+
+    if (
+      asistencia === "Sí asistiré" &&
+      (!Number.isInteger(invitados) || invitados < 1)
+    ) {
       setError("Selecciona un número válido de invitados.");
       return;
     }
 
     setError("");
-    setEnviado(false);
-    setLoading(true);
 
-    const data = {
-      nombre: nombreInvitado.trim(),
-      asistencia,
-      invitados: asistencia === "Sí asistiré" ? invitados : 0,
-      mensaje: mensajeInvitado.trim(),
-    };
+    const totalInvitados =
+      asistencia === "Sí asistiré" ? invitados : 0;
 
-    try {
-      await fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+    const mensaje = [
+      "¡Hola Brenda y Ángel! 🤍",
+      "",
+      "*CONFIRMACIÓN DE ASISTENCIA*",
+      "*Boda Brenda & Ángel*",
+      "26 de diciembre de 2026",
+      "",
+      `*Nombre:* ${nombreInvitado.trim()}`,
+      `*Asistencia:* ${asistencia}`,
+      `*Número de personas:* ${totalInvitados}`,
+      "",
+      "*Mensaje para los novios:*",
+      mensajeInvitado.trim() || "Sin mensaje adicional.",
+      "",
+      "¡Muchas gracias por la invitación!",
+    ].join("\n");
 
-      setEnviado(true);
-      setNombreInvitado("");
-      setMensajeInvitado("");
-      setAsistencia("");
-      setInvitados(1);
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+      mensaje
+    )}`;
 
-      window.setTimeout(() => {
-        setEnviado(false);
-      }, 4500);
-    } catch (err) {
-      console.error("Error al enviar la confirmación:", err);
-      setError(
-        "No fue posible enviar tu confirmación. Inténtalo nuevamente."
-      );
-    } finally {
-      setLoading(false);
-    }
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <motion.section
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-      className="relative isolate overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
+    <section
+      className="
+        relative
+        isolate
+        w-full
+        overflow-hidden
+        bg-[#F5F2EB]
+        px-4
+        py-12
+        sm:px-8
+        sm:py-16
+        md:px-12
+        md:py-24
+      "
+      style={{
+        fontFamily: "'Cormorant Garamond', serif",
+      }}
     >
-      {/* FONDO */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3ECE3_50%,#E9DED1_100%)]" />
+      {/* MARCO PRINCIPAL */}
 
-      {/* TEXTURA DE PAPEL */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
-        }}
-      />
-
-      {/* LUCES */}
-      <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[460px] w-[460px] rounded-full bg-white/70 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-44 -right-32 -z-10 h-[430px] w-[430px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
-
-      {/* BOTÁNICO */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-12 -left-16 h-72 w-60 text-[#9E8E7B]/15 sm:h-96 sm:w-80"
-        viewBox="0 0 250 320"
-        fill="none"
+        className="
+          relative
+          mx-auto
+          w-full
+          max-w-6xl
+          border
+          border-[#B59A60]
+          px-4
+          py-12
+          sm:px-8
+          sm:py-16
+          md:px-12
+          md:py-20
+        "
       >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.1"
+        {/* MARCO INTERIOR */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[5px] border border-[#B59A60]/50"
         />
 
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.1"
-        />
-      </svg>
+        {/* ESQUINAS DECORATIVAS */}
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
-        {/* ENCABEZADO */}
+        <Esquina className="left-1 top-1" />
+        <Esquina className="right-1 top-1 rotate-90" />
+        <Esquina className="bottom-1 right-1 rotate-180" />
+        <Esquina className="bottom-1 left-1 -rotate-90" />
+
+        {/* ======================================
+            ENCABEZADO
+        ====================================== */}
+
         <motion.div
-          className="mx-auto flex max-w-2xl flex-col items-center text-center"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9 }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="relative mx-auto flex max-w-2xl flex-col items-center text-center"
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-white/35">
+          {/* ICONO PRINCIPAL */}
+
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B59A60] text-[#B59A60]">
             <HeartHandshake
-              size={23}
-              strokeWidth={1.25}
-              className="text-[#B89B5E]"
+              size={30}
+              strokeWidth={1.2}
             />
           </div>
 
-          <p className="mt-6 text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]">
+          <p
+            className="mt-6 text-[9px] font-medium uppercase tracking-[0.3em] text-[#344B60] sm:text-[11px]"
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+            }}
+          >
             Nos encantará contar contigo
           </p>
 
-          <h2 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl">
+          <h2
+            className="
+              mt-4
+              text-[2.7rem]
+              font-normal
+              leading-none
+              text-[#344B60]
+              sm:text-5xl
+              md:text-6xl
+            "
+          >
             Confirma tu asistencia
           </h2>
 
-          <div className="mt-6 flex items-center gap-4">
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-
-            <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
+          <div className="mt-6">
+            <Divisor />
           </div>
 
-          <p className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl">
-            Ayúdanos a preparar cada detalle confirmando tu asistencia.
+          <p className="mt-6 max-w-xl text-lg italic leading-relaxed text-[#344B60] sm:text-xl md:text-2xl">
+            Ayúdanos a preparar cada detalle confirmando
+            tu asistencia.
           </p>
         </motion.div>
 
-        {/* FORMULARIO */}
-        <motion.div
-          className="relative mx-auto mt-14 w-full max-w-3xl overflow-hidden border border-[#C7A46A]/35 bg-white/35 px-6 py-10 shadow-[0_28px_85px_rgba(67,58,52,0.1)] backdrop-blur-sm sm:px-10 sm:py-12 md:px-14"
-          initial={{ opacity: 0, y: 35, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        {/* ======================================
+            FORMULARIO
+        ====================================== */}
+
+        <motion.form
+          onSubmit={enviarConfirmacion}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.9 }}
+          className="
+            relative
+            mx-auto
+            mt-10
+            w-full
+            max-w-3xl
+            border
+            border-[#B59A60]
+            bg-[#F5F2EB]
+            px-5
+            py-10
+            sm:mt-14
+            sm:px-10
+            sm:py-14
+            md:px-14
+          "
         >
           {/* MARCO INTERIOR */}
-          <div className="pointer-events-none absolute inset-3 border border-[#B89B5E]/15" />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[5px] border border-[#B59A60]/50"
+          />
 
           <div className="relative z-10">
-            {/* NOMBRE */}
+
+            {/* ==================================
+                NOMBRE DEL INVITADO
+            ================================== */}
+
             <div>
               <label
                 htmlFor="nombre-invitado"
-                className="text-[9px] uppercase tracking-[0.38em] text-[#8F7D68]"
+                className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#344B60]"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
               >
                 Nombre y apellido
               </label>
 
               <div className="relative mt-3">
                 <UserRound
-                  size={17}
+                  size={19}
                   strokeWidth={1.4}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B89B5E]"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#B59A60]"
                 />
 
                 <input
                   id="nombre-invitado"
                   type="text"
+                  autoComplete="name"
                   placeholder="Escribe tu nombre"
                   value={nombreInvitado}
                   maxLength={60}
@@ -224,155 +364,221 @@ export default function Confirmacion() {
                     setNombreInvitado(event.target.value);
                     setError("");
                   }}
-                  className="w-full border border-[#C7A46A]/35 bg-[#F8F5F0]/70 py-4 pl-12 pr-4 font-serif text-lg text-[#433A34] outline-none transition placeholder:text-[#A99886] focus:border-[#8F7D68]"
+                  className="
+                    w-full
+                    border
+                    border-[#B59A60]/70
+                    bg-white
+                    py-4
+                    pl-12
+                    pr-4
+                    text-xl
+                    text-[#344B60]
+                    outline-none
+                    transition-colors
+                    placeholder:text-[#344B60]/50
+                    focus:border-[#344B60]
+                  "
                 />
               </div>
             </div>
 
-            {/* ASISTENCIA */}
-            <fieldset className="mt-9">
-              <legend className="text-[9px] uppercase tracking-[0.38em] text-[#8F7D68]">
+            {/* ==================================
+                ASISTENCIA
+            ================================== */}
+
+            <fieldset className="mt-8">
+              <legend
+                className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#344B60]"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
+              >
                 ¿Podrás acompañarnos?
               </legend>
 
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => seleccionarAsistencia("Sí asistiré")}
-                  className={`flex min-h-[68px] items-center gap-4 border px-5 py-4 text-left transition duration-300 ${
-                    asistencia === "Sí asistiré"
-                      ? "border-[#8F7D68] bg-[#8F7D68] text-white"
-                      : "border-[#C7A46A]/30 bg-white/25 text-[#433A34] hover:border-[#8F7D68]/60 hover:bg-[#F3ECE3]"
-                  }`}
-                >
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
-                      asistencia === "Sí asistiré"
-                        ? "border-white/40"
-                        : "border-[#C7A46A]/45"
-                    }`}
-                  >
-                    <Check size={16} strokeWidth={1.6} />
-                  </span>
 
-                  <span>
-                    <span className="block font-serif text-lg">
-                      Sí asistiré
-                    </span>
+                {[
+                  {
+                    titulo: "Sí asistiré",
+                    descripcion: "Será un gusto acompañarlos",
+                    icon: Check,
+                  },
+                  {
+                    titulo: "No podré asistir",
+                    descripcion: "Estaré presente de corazón",
+                    icon: X,
+                  },
+                ].map((opcion) => {
+                  const Icon = opcion.icon;
+                  const seleccionado =
+                    asistencia === opcion.titulo;
 
-                    <span
-                      className={`mt-1 block text-xs ${
-                        asistencia === "Sí asistiré"
-                          ? "text-white/70"
-                          : "text-[#8F7D68]"
-                      }`}
+                  return (
+                    <button
+                      key={opcion.titulo}
+                      type="button"
+                      aria-pressed={seleccionado}
+                      onClick={() =>
+                        seleccionarAsistencia(opcion.titulo)
+                      }
+                      className={`
+                        flex
+                        min-h-[85px]
+                        items-center
+                        gap-3
+                        border
+                        border-[#B59A60]
+                        px-4
+                        py-4
+                        text-left
+                        text-[#344B60]
+                        transition-colors
+                        duration-300
+                        ${
+                          seleccionado
+                            ? "bg-[#87A9C4]"
+                            : "bg-white hover:bg-[#E3EBF1]"
+                        }
+                      `}
                     >
-                      Será un gusto acompañarlos
-                    </span>
-                  </span>
-                </button>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B59A60]">
+                        <Icon
+                          size={19}
+                          strokeWidth={1.4}
+                        />
+                      </span>
 
-                <button
-                  type="button"
-                  onClick={() => seleccionarAsistencia("No podré asistir")}
-                  className={`flex min-h-[68px] items-center gap-4 border px-5 py-4 text-left transition duration-300 ${
-                    asistencia === "No podré asistir"
-                      ? "border-[#8F7D68] bg-[#8F7D68] text-white"
-                      : "border-[#C7A46A]/30 bg-white/25 text-[#433A34] hover:border-[#8F7D68]/60 hover:bg-[#F3ECE3]"
-                  }`}
-                >
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
-                      asistencia === "No podré asistir"
-                        ? "border-white/40"
-                        : "border-[#C7A46A]/45"
-                    }`}
-                  >
-                    <X size={16} strokeWidth={1.5} />
-                  </span>
+                      <span>
+                        <span className="block text-xl font-medium">
+                          {opcion.titulo}
+                        </span>
 
-                  <span>
-                    <span className="block font-serif text-lg">
-                      No podré asistir
-                    </span>
-
-                    <span
-                      className={`mt-1 block text-xs ${
-                        asistencia === "No podré asistir"
-                          ? "text-white/70"
-                          : "text-[#8F7D68]"
-                      }`}
-                    >
-                      Estaré presente de corazón
-                    </span>
-                  </span>
-                </button>
+                        <span className="mt-1 block text-sm leading-tight">
+                          {opcion.descripcion}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </fieldset>
 
-            {/* INVITADOS */}
+            {/* ==================================
+                NÚMERO DE INVITADOS
+            ================================== */}
+
             <AnimatePresence>
               {asistencia === "Sí asistiré" && (
                 <motion.div
-                  className="mt-9"
-                  initial={{ opacity: 0, height: 0, y: -10 }}
-                  animate={{ opacity: 1, height: "auto", y: 0 }}
-                  exit={{ opacity: 0, height: 0, y: -10 }}
-                  transition={{ duration: 0.4 }}
+                  initial={{
+                    opacity: 0,
+                    height: 0,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    height: "auto",
+                  }}
+                  exit={{
+                    opacity: 0,
+                    height: 0,
+                  }}
+                  transition={{ duration: 0.35 }}
+                  className="overflow-hidden"
                 >
-                  <label
-                    htmlFor="numero-invitados"
-                    className="text-[9px] uppercase tracking-[0.38em] text-[#8F7D68]"
-                  >
-                    Número de invitados
-                  </label>
-
-                  <div className="relative mt-3">
-                    <UsersRound
-                      size={17}
-                      strokeWidth={1.4}
-                      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#B89B5E]"
-                    />
-
-                    <select
-                      id="numero-invitados"
-                      value={invitados}
-                      onChange={(event) =>
-                        setInvitados(Number(event.target.value))
-                      }
-                      className="w-full appearance-none border border-[#C7A46A]/35 bg-[#F8F5F0]/70 py-4 pl-12 pr-12 font-serif text-lg text-[#433A34] outline-none transition focus:border-[#8F7D68]"
+                  <div className="pt-8">
+                    <label
+                      htmlFor="numero-invitados"
+                      className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#344B60]"
+                      style={{
+                        fontFamily:
+                          "'Montserrat', sans-serif",
+                      }}
                     >
-                      {[1, 2, 3, 4, 5, 6].map((cantidad) => (
-                        <option key={cantidad} value={cantidad}>
-                          {cantidad} {cantidad === 1 ? "persona" : "personas"}
-                        </option>
-                      ))}
-                    </select>
+                      Número de invitados
+                    </label>
 
-                    <ChevronDown
-                      size={17}
-                      strokeWidth={1.4}
-                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#8F7D68]"
-                    />
+                    <div className="relative mt-3">
+                      <UsersRound
+                        size={19}
+                        strokeWidth={1.4}
+                        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#B59A60]"
+                      />
+
+                      <select
+                        id="numero-invitados"
+                        value={invitados}
+                        onChange={(event) =>
+                          setInvitados(
+                            Number(event.target.value)
+                          )
+                        }
+                        className="
+                          w-full
+                          appearance-none
+                          border
+                          border-[#B59A60]/70
+                          bg-white
+                          py-4
+                          pl-12
+                          pr-12
+                          text-xl
+                          text-[#344B60]
+                          outline-none
+                          focus:border-[#344B60]
+                        "
+                      >
+                        {[1, 2, 3, 4, 5, 6].map(
+                          (cantidad) => (
+                            <option
+                              key={cantidad}
+                              value={cantidad}
+                            >
+                              {cantidad}{" "}
+                              {cantidad === 1
+                                ? "persona"
+                                : "personas"}
+                            </option>
+                          )
+                        )}
+                      </select>
+
+                      <ChevronDown
+                        size={18}
+                        strokeWidth={1.4}
+                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#344B60]"
+                      />
+                    </div>
+
+                    <p className="mt-2 text-sm italic text-[#344B60]">
+                      Inclúyete en el número total de personas.
+                    </p>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* MENSAJE */}
-            <div className="mt-9">
+            {/* ==================================
+                MENSAJE PARA LOS NOVIOS
+            ================================== */}
+
+            <div className="mt-8">
               <label
                 htmlFor="mensaje-invitado"
-                className="text-[9px] uppercase tracking-[0.38em] text-[#8F7D68]"
+                className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#344B60]"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
               >
                 Mensaje para los novios
               </label>
 
               <div className="relative mt-3">
                 <MessageSquareText
-                  size={17}
+                  size={19}
                   strokeWidth={1.4}
-                  className="absolute left-4 top-5 text-[#B89B5E]"
+                  className="pointer-events-none absolute left-4 top-5 text-[#B59A60]"
                 />
 
                 <textarea
@@ -383,82 +589,133 @@ export default function Confirmacion() {
                   onChange={(event) =>
                     setMensajeInvitado(event.target.value)
                   }
-                  rows={5}
-                  className="w-full resize-none border border-[#C7A46A]/35 bg-[#F8F5F0]/70 py-4 pl-12 pr-4 text-sm leading-7 text-[#433A34] outline-none transition placeholder:text-[#A99886] focus:border-[#8F7D68]"
+                  rows={4}
+                  className="
+                    w-full
+                    resize-none
+                    border
+                    border-[#B59A60]/70
+                    bg-white
+                    py-4
+                    pl-12
+                    pr-4
+                    text-lg
+                    leading-relaxed
+                    text-[#344B60]
+                    outline-none
+                    placeholder:text-[#344B60]/50
+                    focus:border-[#344B60]
+                  "
                 />
               </div>
 
-              <p className="mt-2 text-right text-[10px] text-[#A99886]">
+              <p className="mt-2 text-right text-xs text-[#344B60]/70">
                 {mensajeInvitado.length}/300
               </p>
             </div>
 
-            {/* MENSAJES */}
-            <div className="mt-6 min-h-[28px]">
-              <AnimatePresence mode="wait">
-                {error && (
-                  <motion.div
-                    key="error"
-                    className="flex items-center justify-center gap-2 text-center text-sm text-[#9A5C4E]"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                  >
-                    <X size={15} strokeWidth={1.6} />
-                    {error}
-                  </motion.div>
-                )}
+            {/* ==================================
+                MENSAJE DE ERROR
+            ================================== */}
 
-                {enviado && (
-                  <motion.div
-                    key="success"
-                    className="flex items-center justify-center gap-2 text-center text-sm text-[#6F7A5C]"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                  >
-                    <Check size={15} strokeWidth={1.7} />
-                    Confirmación enviada correctamente.
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* BOTÓN */}
-            <button
-              type="button"
-              onClick={enviarConfirmacion}
-              disabled={loading}
-              className={`mx-auto mt-5 flex min-h-[52px] w-full max-w-sm items-center justify-center gap-3 px-7 py-3.5 text-[9px] uppercase tracking-[0.28em] text-white shadow-[0_12px_30px_rgba(109,94,82,0.16)] transition duration-300 ${
-                loading
-                  ? "cursor-not-allowed bg-[#AFA59A]"
-                  : "bg-[#8F7D68] hover:-translate-y-0.5 hover:bg-[#756453]"
-              }`}
-            >
-              {loading ? (
-                <>
-                  <LoaderCircle
-                    size={16}
-                    strokeWidth={1.6}
-                    className="animate-spin"
-                  />
-                  Enviando
-                </>
-              ) : (
-                <>
-                  <Send size={15} strokeWidth={1.5} />
-                  Enviar confirmación
-                </>
+            <AnimatePresence>
+              {error && (
+                <motion.p
+                  role="alert"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-5 flex items-center justify-center gap-2 text-center text-base text-[#A34F4F]"
+                >
+                  <X size={17} />
+                  {error}
+                </motion.p>
               )}
+            </AnimatePresence>
+
+            {/* ==================================
+                BOTÓN WHATSAPP
+            ================================== */}
+
+            <button
+              type="submit"
+              className="
+                group
+                mx-auto
+                mt-8
+                flex
+                min-h-[56px]
+                w-full
+                max-w-md
+                items-center
+                justify-center
+                gap-3
+                border
+                border-[#B59A60]
+                bg-[#344B60]
+                px-4
+                py-4
+                text-[10px]
+                font-medium
+                uppercase
+                tracking-[0.15em]
+                text-[#F5F2EB]
+                transition-colors
+                duration-300
+                hover:bg-[#87A9C4]
+                hover:text-[#344B60]
+                sm:text-[11px]
+                sm:tracking-[0.2em]
+              "
+              style={{
+                fontFamily: "'Montserrat', sans-serif",
+              }}
+            >
+              <MessageCircle
+                size={21}
+                strokeWidth={1.5}
+              />
+
+              Confirmar por WhatsApp
             </button>
 
-            <p className="mx-auto mt-7 max-w-sm text-center font-serif text-sm italic leading-6 text-[#8F7D68]">
-              Tu confirmación nos ayudará a preparar cada detalle con mucho
-              cariño.
+            {/* INSTRUCCIÓN */}
+
+            <p className="mx-auto mt-4 max-w-sm text-center text-base leading-relaxed text-[#344B60]">
+              Se abrirá WhatsApp con tu confirmación.
+              Solo tendrás que presionar enviar.
             </p>
+
+            <p className="mx-auto mt-6 max-w-sm text-center text-lg italic leading-relaxed text-[#344B60]">
+              Tu confirmación nos ayudará a preparar
+              cada detalle con mucho cariño.
+            </p>
+          </div>
+        </motion.form>
+
+        {/* ======================================
+            CIERRE DE LA SECCIÓN
+        ====================================== */}
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="mx-auto mt-10 flex flex-col items-center text-center"
+        >
+          <Divisor pequeno />
+
+          <div
+            className="mt-6 text-[48px] leading-none text-[#B59A60] sm:text-[58px]"
+            style={{
+              fontFamily: "'Pinyon Script', cursive",
+            }}
+          >
+            B & A
           </div>
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 }

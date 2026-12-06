@@ -1,8 +1,6 @@
-
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Music2,
   Volume2,
   VolumeX,
   Pause,
@@ -14,9 +12,19 @@ import {
 // ==========================================
 
 const CONFIG_MUSICA = {
-  cancion: "/TylerShaw.mp3",
+  cancion: "/musica.mp3",
   volumen: 0.45,
-  nombres: "María & Jonathan",
+  nombres: "Brenda & Ángel",
+  inicialNovia: "B",
+  inicialNovio: "A",
+};
+
+const COLORES = {
+  azul: "#87A9C4",
+  perla: "#F5F2EB",
+  dorado: "#B59A60",
+  doradoClaro: "#E8D19A",
+  azulProfundo: "#344B60",
 };
 
 // ==========================================
@@ -31,6 +39,22 @@ export default function Musica({ onContinuar }) {
   const [silenciado, setSilenciado] = useState(false);
 
   // ==========================================
+  // BLOQUEAR SCROLL DURANTE LA BIENVENIDA
+  // ==========================================
+
+  useEffect(() => {
+    if (!mostrarModal) return;
+
+    const overflowAnterior = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+    };
+  }, [mostrarModal]);
+
+  // ==========================================
   // INICIAR EXPERIENCIA
   // ==========================================
 
@@ -40,6 +64,7 @@ export default function Musica({ onContinuar }) {
     if (audio) {
       audio.volume = CONFIG_MUSICA.volumen;
       audio.muted = !conSonido;
+
       setSilenciado(!conSonido);
 
       if (conSonido) {
@@ -51,6 +76,7 @@ export default function Musica({ onContinuar }) {
             "No fue posible reproducir el audio:",
             error
           );
+
           setReproduciendo(false);
         }
       } else {
@@ -77,6 +103,7 @@ export default function Musica({ onContinuar }) {
       try {
         audio.muted = false;
         setSilenciado(false);
+
         await audio.play();
         setReproduciendo(true);
       } catch (error) {
@@ -100,7 +127,13 @@ export default function Musica({ onContinuar }) {
 
     if (!audio) return;
 
+    if (audio.paused) {
+      alternarReproduccion();
+      return;
+    }
+
     const nuevoEstado = !audio.muted;
+
     audio.muted = nuevoEstado;
     setSilenciado(nuevoEstado);
   };
@@ -108,259 +141,257 @@ export default function Musica({ onContinuar }) {
   return (
     <>
       {/* AUDIO INDEPENDIENTE */}
+
       <audio
         ref={audioRef}
         loop
         preload="auto"
         src={CONFIG_MUSICA.cancion}
+        onPlay={() => setReproduciendo(true)}
+        onPause={() => setReproduciendo(false)}
       />
 
       {/* ======================================
-          MODAL DE BIENVENIDA
+          PANTALLA DE BIENVENIDA
       ====================================== */}
+
       <AnimatePresence>
         {mostrarModal && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
+            exit={{ y: "-100%" }}
+            transition={{
+              duration: 1.1,
+              ease: [0.65, 0, 0.35, 1],
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Bienvenida a la boda de ${CONFIG_MUSICA.nombres}`}
             className="
               fixed inset-0
               z-[9999]
               flex items-center justify-center
-              overflow-y-auto
-              bg-[#E8DCCB]/95
-              px-5 py-8
-              backdrop-blur-2xl
+              overflow-hidden
+              bg-[#87A9C4]
+              px-5 py-5
+              sm:px-10
             "
           >
-            {/* TARJETA */}
+            {/* MARCO DORADO ORNAMENTAL */}
+
+            <div
+              className="
+                pointer-events-none
+                absolute inset-4
+                sm:inset-7
+              "
+              aria-hidden="true"
+            >
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 400 700"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <path
+                  d="
+                    M 28 2
+                    H 372
+                    Q 372 28 398 28
+                    V 672
+                    Q 372 672 372 698
+                    H 28
+                    Q 28 672 2 672
+                    V 28
+                    Q 28 28 28 2
+                    Z
+                  "
+                  stroke={COLORES.doradoClaro}
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </div>
+
+            {/* CONTENIDO PRINCIPAL */}
+
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 30,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 20,
-                scale: 0.97,
-              }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.65,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 0.9,
+                delay: 0.15,
               }}
               className="
-                relative
-                my-auto
-                w-full max-w-[400px]
-                overflow-hidden
-                border border-[#C5A46D]/45
-                bg-[#F8F5EF]
-                px-7 py-10
+                relative z-10
+                flex w-full max-w-[650px]
+                flex-col items-center
+                px-5
                 text-center
-                shadow-[0_25px_80px_rgba(85,72,62,0.18)]
-                sm:px-10
               "
             >
-              {/* MARCO INTERIOR */}
+              {/* SUBTÍTULO */}
+
+              <p
+                className="
+                  font-serif
+                  text-[12px]
+                  uppercase
+                  tracking-[0.45em]
+                  text-white
+                  sm:text-[15px]
+                "
+              >
+                Nuestra boda
+              </p>
+
+              {/* INICIALES */}
+
               <div
                 className="
-                  pointer-events-none
-                  absolute inset-2
-                  border border-[#C5A46D]/20
+                  mt-6
+                  flex items-center justify-center
+                  gap-3
+                  leading-none
+                  text-white
+                  sm:mt-9 sm:gap-5
                 "
-              />
+                style={{
+                  fontFamily: "'Pinyon Script', cursive",
+                }}
+              >
+                <span
+                  className="
+                    text-[clamp(80px,24vw,155px)]
+                  "
+                >
+                  {CONFIG_MUSICA.inicialNovia}
+                </span>
 
-              {/* LÍNEA SUPERIOR */}
+                <span
+                  className="
+                    text-[clamp(38px,10vw,70px)]
+                  "
+                >
+                  &
+                </span>
+
+                <span
+                  className="
+                    text-[clamp(80px,24vw,155px)]
+                  "
+                >
+                  {CONFIG_MUSICA.inicialNovio}
+                </span>
+              </div>
+
+              {/* REPRODUCTOR CENTRAL */}
+
               <div
                 className="
-                  absolute left-1/2 top-0
-                  h-[2px] w-32
-                  -translate-x-1/2
-                  bg-gradient-to-r
-                  from-transparent
-                  via-[#C5A46D]
-                  to-transparent
+                  mt-8
+                  flex w-full
+                  items-center justify-center
+                  gap-4
+                  sm:mt-10 sm:gap-7
                 "
-              />
+              >
+                {/* LÍNEA IZQUIERDA */}
 
-              <div className="relative z-10">
-                {/* ICONO */}
                 <div
                   className="
-                    mx-auto
-                    flex h-16 w-16
-                    items-center justify-center
-                    rounded-full
-                    border border-[#C5A46D]/50
-                    bg-[#E8DCCB]/55
-                  "
-                >
-                  <Music2
-                    size={25}
-                    strokeWidth={1.3}
-                    className="text-[#C5A46D]"
-                  />
-                </div>
-
-                {/* SUBTÍTULO */}
-                <p
-                  className="
-                    mt-7
-                    text-[10px]
-                    uppercase
-                    tracking-[0.4em]
-                    text-[#9B825E]
-                  "
-                >
-                  Bienvenidos
-                </p>
-
-                {/* TÍTULO */}
-                <h2
-                  className="
-                    mt-4
-                    font-serif
-                    text-[1.8rem]
-                    font-normal
-                    leading-tight
-                    text-[#55483E]
-                    sm:text-[2rem]
-                  "
-                >
-                  Una experiencia
-                  <span
-                    className="
-                      mt-1 block
-                      italic
-                      text-[#A58A61]
-                    "
-                  >
-                    acompañada de música
-                  </span>
-                </h2>
-
-                {/* SEPARADOR */}
-                <div
-                  className="
-                    mx-auto mt-6
-                    h-px w-20
-                    bg-[#C5A46D]/65
+                    h-px w-12
+                    bg-[#E8D19A]
+                    sm:w-24
                   "
                 />
 
-                {/* DESCRIPCIÓN */}
-                <p
+                {/* BOTÓN PLAY */}
+
+                <motion.button
+                  type="button"
+                  onClick={() => iniciarExperiencia(true)}
+                  whileHover={{ scale: 1.06 }}
+                  whileTap={{ scale: 0.94 }}
+                  aria-label="Reproducir música y entrar"
                   className="
-                    mx-auto mt-6
-                    max-w-[280px]
-                    text-sm
-                    leading-7
-                    text-[#55483E]/75
+                    flex h-[76px] w-[76px]
+                    shrink-0
+                    items-center justify-center
+                    rounded-full
+                    border-[3px] border-[#E8D19A]
+                    bg-[#344B60]
+                    text-[#E8D19A]
+                    transition-colors duration-300
+                    hover:bg-[#405D75]
+                    sm:h-[88px] sm:w-[88px]
                   "
                 >
-                  Hemos preparado cada detalle con
-                  mucho cariño. Elige cómo deseas
-                  disfrutar nuestra invitación.
-                </p>
+                  <Play
+                    size={31}
+                    fill="currentColor"
+                    strokeWidth={1}
+                    className="ml-1"
+                  />
+                </motion.button>
 
-                {/* BOTONES */}
-                <div className="mt-9 flex flex-col gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      iniciarExperiencia(true)
-                    }
-                    className="
-                      group
-                      flex w-full
-                      items-center justify-center
-                      gap-3
-                      bg-[#55483E]
-                      px-5 py-4
-                      text-[10px]
-                      uppercase
-                      tracking-[0.22em]
-                      text-[#F8F5EF]
-                      shadow-[0_10px_25px_rgba(85,72,62,0.16)]
-                      transition-all duration-300
-                      hover:bg-[#75624E]
-                    "
-                  >
-                    <Volume2
-                      size={17}
-                      strokeWidth={1.5}
-                      className="
-                        transition-transform
-                        group-hover:scale-110
-                      "
-                    />
-                    Activar sonido
-                  </button>
+                {/* LÍNEA DERECHA */}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      iniciarExperiencia(false)
-                    }
-                    className="
-                      group
-                      flex w-full
-                      items-center justify-center
-                      gap-3
-                      border border-[#C5A46D]/60
-                      bg-transparent
-                      px-5 py-4
-                      text-[10px]
-                      uppercase
-                      tracking-[0.22em]
-                      text-[#55483E]
-                      transition-all duration-300
-                      hover:bg-[#E8DCCB]/55
-                    "
-                  >
-                    <VolumeX
-                      size={17}
-                      strokeWidth={1.5}
-                    />
-                    Continuar en silencio
-                  </button>
-                </div>
-
-                {/* NOMBRES */}
-                <p
+                <div
                   className="
-                    mt-8
-                    font-serif
-                    text-sm
-                    italic
-                    tracking-wide
-                    text-[#A58A61]
+                    h-px w-12
+                    bg-[#E8D19A]
+                    sm:w-24
                   "
-                >
-                  {CONFIG_MUSICA.nombres}
-                </p>
+                />
               </div>
 
-              {/* LÍNEA INFERIOR */}
-              <div
+              {/* BOTÓN ENTRAR */}
+
+              <motion.button
+                type="button"
+                onClick={() => iniciarExperiencia(true)}
+                whileTap={{ scale: 0.97 }}
                 className="
-                  absolute bottom-0 left-1/2
-                  h-[2px] w-32
-                  -translate-x-1/2
-                  bg-gradient-to-r
-                  from-transparent
-                  via-[#C5A46D]
-                  to-transparent
+                  mt-9
+                  w-[210px]
+                  rounded-full
+                  border border-[#F5F2EB]
+                  bg-[#F5F2EB]
+                  px-8 py-3
+                  font-serif
+                  text-[13px]
+                  uppercase
+                  tracking-[0.3em]
+                  text-[#344B60]
+                  transition-colors duration-300
+                  hover:bg-[#E8D19A]
+                  sm:mt-11 sm:w-[250px]
+                  sm:py-4 sm:text-[15px]
                 "
-              />
+              >
+                Entrar
+              </motion.button>
+
+              {/* CONTINUAR SIN MÚSICA */}
+
+              <button
+                type="button"
+                onClick={() => iniciarExperiencia(false)}
+                className="
+                  mt-5
+                  text-[10px]
+                  tracking-[0.08em]
+                  text-white
+                  transition-colors duration-300
+                  hover:text-[#F5F2EB]
+                  sm:text-xs
+                "
+              >
+                Continuar sin música
+              </button>
             </motion.div>
           </motion.div>
         )}
@@ -369,32 +400,23 @@ export default function Musica({ onContinuar }) {
       {/* ======================================
           CONTROLES FLOTANTES
       ====================================== */}
+
       <AnimatePresence>
         {!mostrarModal && (
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -20,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            exit={{
-              opacity: 0,
-              x: -20,
-            }}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.7 }}
             className="
-              fixed
-              left-5 top-5
+              fixed left-4 top-4
               z-[100]
-              flex items-center
-              gap-2
-              sm:left-8 sm:top-8
+              flex items-center gap-2
+              sm:left-7 sm:top-7
             "
           >
             {/* PLAY / PAUSA */}
+
             <button
               type="button"
               onClick={alternarReproduccion}
@@ -407,13 +429,11 @@ export default function Musica({ onContinuar }) {
                 flex h-11 w-11
                 items-center justify-center
                 rounded-full
-                border border-[#C5A46D]/60
-                bg-[#F8F5EF]/95
-                text-[#55483E]
-                shadow-lg
-                backdrop-blur-md
-                transition-all duration-300
-                hover:bg-[#E8DCCB]
+                border border-[#B59A60]
+                bg-[#F5F2EB]
+                text-[#344B60]
+                transition-colors duration-300
+                hover:bg-[#E8D19A]
               "
             >
               {reproduciendo ? (
@@ -424,6 +444,7 @@ export default function Musica({ onContinuar }) {
             </button>
 
             {/* SILENCIAR / ACTIVAR */}
+
             <button
               type="button"
               onClick={alternarSilencio}
@@ -436,25 +457,17 @@ export default function Musica({ onContinuar }) {
                 flex h-11 w-11
                 items-center justify-center
                 rounded-full
-                border border-[#C5A46D]/60
-                bg-[#F8F5EF]/95
-                text-[#55483E]
-                shadow-lg
-                backdrop-blur-md
-                transition-all duration-300
-                hover:bg-[#E8DCCB]
+                border border-[#B59A60]
+                bg-[#F5F2EB]
+                text-[#344B60]
+                transition-colors duration-300
+                hover:bg-[#E8D19A]
               "
             >
               {silenciado ? (
-                <VolumeX
-                  size={17}
-                  strokeWidth={1.6}
-                />
+                <VolumeX size={17} strokeWidth={1.6} />
               ) : (
-                <Volume2
-                  size={17}
-                  strokeWidth={1.6}
-                />
+                <Volume2 size={17} strokeWidth={1.6} />
               )}
             </button>
           </motion.div>

@@ -1,208 +1,488 @@
-
 import React from "react";
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
+
+// ==========================================
+// CONFIGURACIÓN DE LOS PADRES
+// ==========================================
+
+const padres = [
+  {
+    titulo: "Padres de la novia",
+    nombres: [
+      "Refugio Vazquez Tellez",
+      "Gloria Cruz Francisco",
+    ],
+  },
+  {
+    titulo: "Padres del novio",
+    nombres: [
+      "Rosalino Osorio Osorio",
+      "Rosalía Juarez Cruz",
+    ],
+  },
+];
+
+// ==========================================
+// PALETA CLÁSICO CELESTIAL
+// ==========================================
+
+const COLORES = {
+  perla: "#F5F2EB",
+  azul: "#87A9C4",
+  azulProfundo: "#344B60",
+  dorado: "#B59A60",
+  doradoTexto: "#92783F",
+};
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
 
 const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 35,
+    y: 25,
   },
   show: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 1,
+      duration: 0.9,
       ease: [0.22, 1, 0.36, 1],
     },
   },
 };
 
-const padres = [
-  {
-    titulo: "Padres de la novia",
-    nombres: ["Alejandro Mendoza", "Patricia Salazar"],
-  },
-  {
-    titulo: "Padres del novio",
-    nombres: ["Fernando Castillo", "Gabriela Navarro"],
-  },
-];
+// ==========================================
+// DIVISOR DORADO
+// ==========================================
+
+function Divisor({ pequeno = false }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex items-center justify-center gap-3"
+    >
+      <span
+        className={`
+          h-px bg-[#B59A60]
+          ${pequeno ? "w-8 sm:w-12" : "w-14 sm:w-24"}
+        `}
+      />
+
+      <span
+        className="
+          h-[7px] w-[7px]
+          rotate-45
+          bg-[#B59A60]
+        "
+      />
+
+      <span
+        className={`
+          h-px bg-[#B59A60]
+          ${pequeno ? "w-8 sm:w-12" : "w-14 sm:w-24"}
+        `}
+      />
+    </div>
+  );
+}
+
+// ==========================================
+// ESQUINAS ORNAMENTALES
+// ==========================================
+
+function Esquina({ className = "" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 60 60"
+      fill="none"
+      className={`
+        pointer-events-none
+        absolute
+        h-10 w-10
+        sm:h-14 sm:w-14
+        ${className}
+      `}
+    >
+      <path
+        d="M2 58 V2 H58"
+        stroke={COLORES.dorado}
+        strokeWidth="1.3"
+      />
+
+      <path
+        d="M9 43 V9 H43"
+        stroke={COLORES.dorado}
+        strokeWidth="0.8"
+      />
+
+      <path
+        d="M2 25 Q25 25 25 2"
+        stroke={COLORES.dorado}
+        strokeWidth="1.1"
+      />
+
+      <path
+        d="M9 19 Q19 19 19 9"
+        stroke={COLORES.dorado}
+        strokeWidth="0.8"
+      />
+
+      <rect
+        x="29"
+        y="5"
+        width="5"
+        height="5"
+        transform="rotate(45 31.5 7.5)"
+        fill={COLORES.dorado}
+      />
+
+      <rect
+        x="5"
+        y="29"
+        width="5"
+        height="5"
+        transform="rotate(45 7.5 31.5)"
+        fill={COLORES.dorado}
+      />
+    </svg>
+  );
+}
+
+// ==========================================
+// COMPONENTE PADRES
+// ==========================================
 
 export default function Padres() {
   return (
-    <motion.section
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-      className="relative isolate w-full overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
+    <section
+      className="
+        relative
+        isolate
+        w-full
+        overflow-hidden
+        bg-[#F5F2EB]
+        px-4
+        py-12
+        sm:px-8
+        sm:py-16
+        md:px-12
+        md:py-24
+      "
+      style={{
+        fontFamily: "'Cormorant Garamond', serif",
+      }}
     >
-      {/* FONDO DEGRADADO */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3EDE4_55%,#E9DED1_100%)]" />
+      {/* ======================================
+          CONTENEDOR PRINCIPAL
+      ====================================== */}
 
-      {/* LUCES DECORATIVAS */}
-      <div className="pointer-events-none absolute -left-32 -top-32 -z-10 h-[400px] w-[400px] rounded-full bg-white/70 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[430px] w-[430px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
-
-      {/* TEXTURA DE PAPEL */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
-        }}
-      />
-
-      {/* DECORACIÓN BOTÁNICA */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-12 bottom-0 h-64 w-52 text-[#A99886]/20 sm:h-80 sm:w-64"
-        viewBox="0 0 250 320"
-        fill="none"
+        className="
+          relative
+          mx-auto
+          max-w-5xl
+          border
+          border-[#B59A60]
+          px-4
+          py-12
+          sm:px-10
+          sm:py-16
+          md:px-16
+          md:py-20
+        "
       >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-      </svg>
+        {/* ======================================
+            ESQUINAS DORADAS
+        ====================================== */}
 
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 top-0 h-64 w-52 rotate-180 text-[#A99886]/15 sm:h-80 sm:w-64"
-        viewBox="0 0 250 320"
-        fill="none"
-      >
-        <path
-          d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-      </svg>
+        <Esquina className="left-1 top-1" />
 
-      <div className="relative z-10 mx-auto max-w-5xl">
-        {/* ENCABEZADO */}
+        <Esquina className="right-1 top-1 rotate-90" />
+
+        <Esquina className="bottom-1 right-1 rotate-180" />
+
+        <Esquina className="bottom-1 left-1 -rotate-90" />
+
+        {/* ======================================
+            ENCABEZADO
+        ====================================== */}
+
         <motion.div
-          className="flex flex-col items-center text-center"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9 }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="
+            flex
+            flex-col
+            items-center
+            text-center
+          "
         >
-          <p className="text-[10px] uppercase tracking-[0.45em] text-[#9E8E7B]">
+          {/* SUBTÍTULO */}
+
+          <p
+            className="
+              text-[9px]
+              font-medium
+              uppercase
+              tracking-[0.35em]
+              text-[#344B60]
+              sm:text-[11px]
+            "
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+            }}
+          >
             Con amor y gratitud
           </p>
 
-          <h2 className="mt-5 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl">
+          {/* TÍTULO PRINCIPAL */}
+
+          <h2
+            className="
+              mt-4
+              text-[2.7rem]
+              font-normal
+              leading-none
+              text-[#344B60]
+              sm:text-5xl
+              md:text-6xl
+            "
+          >
             Nuestros Padres
           </h2>
 
           {/* DIVISOR DORADO */}
-          <div className="mt-7 flex items-center gap-4">
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
 
-            <Heart
-              size={16}
-              strokeWidth={1.2}
-              className="text-[#B89B5E]"
-            />
-
-            <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
+          <div className="mt-6 sm:mt-8">
+            <Divisor />
           </div>
 
-          <p className="mx-auto mt-8 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl">
+          {/* FRASE INTRODUCTORIA */}
+
+          <p
+            className="
+              mx-auto
+              mt-6
+              max-w-xl
+              px-2
+              text-lg
+              font-normal
+              italic
+              leading-relaxed
+              text-[#344B60]
+              sm:text-xl
+              md:text-2xl
+            "
+          >
             Con la bendición y el amor de quienes nos han
             acompañado en cada paso de nuestras vidas.
           </p>
         </motion.div>
 
-        {/* TARJETAS DE LOS PADRES */}
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
+        {/* ======================================
+            NOMBRES DE LOS PADRES
+        ====================================== */}
+
+        <div
+          className="
+            relative
+            mt-10
+            grid
+            grid-cols-2
+            items-stretch
+            sm:mt-14
+            md:mt-16
+          "
+        >
+          {/* DIVISOR VERTICAL CENTRAL */}
+
+          <div
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute
+              bottom-0
+              left-1/2
+              top-0
+              w-px
+              -translate-x-1/2
+              bg-[#B59A60]
+            "
+          />
+
           {padres.map((familia, index) => (
             <motion.div
               key={familia.titulo}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{
+                opacity: 0,
+                y: 20,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
               transition={{
                 duration: 0.9,
-                delay: index * 0.18,
+                delay: index * 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative border border-[#C7A46A]/35 bg-white/35 px-6 py-14 text-center shadow-[0_25px_70px_rgba(67,58,52,0.07)] backdrop-blur-sm sm:px-10 sm:py-16"
+              className="
+                flex
+                min-w-0
+                flex-col
+                items-center
+                justify-start
+                px-2
+                py-2
+                text-center
+                sm:px-6
+                md:px-10
+              "
             >
-              {/* MARCO INTERIOR */}
-              <div className="pointer-events-none absolute inset-3 border border-[#B89B5E]/15" />
+              {/* TÍTULO DE LA FAMILIA */}
 
-              {/* ORNAMENTO SUPERIOR */}
-              <div className="relative mx-auto mb-8 flex h-12 w-12 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-[#F8F5F0]">
-                <Heart
-                  size={19}
-                  strokeWidth={1.2}
-                  className="text-[#B89B5E]"
-                />
-              </div>
-
-              {/* TÍTULO */}
-              <p className="relative text-[10px] uppercase tracking-[0.32em] text-[#9E8E7B]">
+              <h3
+                className="
+                  text-[9px]
+                  font-medium
+                  uppercase
+                  leading-relaxed
+                  tracking-[0.12em]
+                  text-[#92783F]
+                  sm:text-[11px]
+                  sm:tracking-[0.2em]
+                  md:text-[12px]
+                "
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
+              >
                 {familia.titulo}
-              </p>
+              </h3>
 
               {/* NOMBRES */}
-              <div className="relative mt-9 space-y-4">
-                <h3 className="font-serif text-2xl font-normal text-[#433A34] sm:text-3xl">
+
+              <div
+                className="
+                  mt-5
+                  flex
+                  w-full
+                  flex-col
+                  items-center
+                  sm:mt-8
+                "
+              >
+                {/* PADRE */}
+
+                <p
+                  className="
+                    flex
+                    min-h-[3em]
+                    items-center
+                    justify-center
+                    text-[clamp(18px,4.8vw,25px)]
+                    font-medium
+                    leading-tight
+                    text-[#344B60]
+                    sm:min-h-[2.5em]
+                    sm:text-[28px]
+                    md:text-[32px]
+                  "
+                >
                   {familia.nombres[0]}
-                </h3>
+                </p>
 
-                <div className="flex items-center justify-center gap-3">
-                  <span className="h-px w-8 bg-[#C7A46A]/40" />
+                {/* CONECTOR */}
 
-                  <span className="font-serif text-lg italic text-[#B89B5E]">
-                    y
-                  </span>
+                <span
+                  className="
+                    my-2
+                    text-2xl
+                    italic
+                    leading-none
+                    text-[#B59A60]
+                    sm:my-3
+                    sm:text-3xl
+                  "
+                >
+                  y
+                </span>
 
-                  <span className="h-px w-8 bg-[#C7A46A]/40" />
-                </div>
+                {/* MADRE */}
 
-                <h3 className="font-serif text-2xl font-normal text-[#433A34] sm:text-3xl">
+                <p
+                  className="
+                    flex
+                    min-h-[3em]
+                    items-center
+                    justify-center
+                    text-[clamp(18px,4.8vw,25px)]
+                    font-medium
+                    leading-tight
+                    text-[#344B60]
+                    sm:min-h-[2.5em]
+                    sm:text-[28px]
+                    md:text-[32px]
+                  "
+                >
                   {familia.nombres[1]}
-                </h3>
-              </div>
-
-              {/* ORNAMENTO INFERIOR */}
-              <div className="relative mt-10 flex items-center justify-center gap-3">
-                <span className="h-px w-10 bg-[#C7A46A]/50" />
-                <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-                <span className="h-px w-10 bg-[#C7A46A]/50" />
+                </p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* FRASE FINAL */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
+        {/* ======================================
+            ORNAMENTO INFERIOR
+        ====================================== */}
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.3 }}
-          className="mx-auto mt-14 max-w-2xl text-center font-serif text-lg italic leading-relaxed text-[#6D5E52]"
+          className="mt-8 sm:mt-12"
+        >
+          <Divisor pequeno />
+        </motion.div>
+
+        {/* ======================================
+            FRASE FINAL
+        ====================================== */}
+
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="
+            mx-auto
+            mt-6
+            max-w-lg
+            px-2
+            text-center
+            text-lg
+            italic
+            leading-relaxed
+            text-[#344B60]
+            sm:mt-8
+            sm:text-xl
+            md:text-2xl
+          "
         >
           Gracias por enseñarnos que el amor es el comienzo
           de todas las cosas bonitas.
         </motion.p>
       </div>
-    </motion.section>
+    </section>
   );
 }
