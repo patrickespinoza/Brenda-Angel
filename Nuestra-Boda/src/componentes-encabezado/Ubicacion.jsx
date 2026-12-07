@@ -41,15 +41,15 @@ const EVENTO = {
 };
 
 // ==========================================
-// PALETA CLÁSICO CELESTIAL
+// PALETA BEIGE, AZUL MARINO Y DORADO
 // ==========================================
 
 const COLORES = {
-  azul: "#87A9C4",
+  beige: "#E8DFD0",
   perla: "#F5F2EB",
-  azulProfundo: "#344B60",
+  azulProfundo: "#142B49",
   dorado: "#B59A60",
-  doradoClaro: "#E8D19A",
+  doradoClaro: "#B59A60",
   doradoTexto: "#92783F",
 };
 
@@ -62,6 +62,7 @@ const fadeUp = {
     opacity: 0,
     y: 25,
   },
+
   show: {
     opacity: 1,
     y: 0,
@@ -271,7 +272,7 @@ function TarjetaEvento({
           text-[30px]
           font-medium
           leading-[1.1]
-          text-[#344B60]
+          text-[#142B49]
           sm:text-[36px]
         "
       >
@@ -306,7 +307,7 @@ function TarjetaEvento({
             text-[28px]
             font-medium
             leading-none
-            text-[#344B60]
+            text-[#142B49]
             sm:text-[32px]
           "
         >
@@ -336,7 +337,7 @@ function TarjetaEvento({
             max-w-[290px]
             text-[18px]
             leading-snug
-            text-[#344B60]
+            text-[#142B49]
             sm:text-[20px]
           "
         >
@@ -381,7 +382,7 @@ function TarjetaEvento({
                 text-[22px]
                 font-medium
                 leading-tight
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-[25px]
               "
             >
@@ -403,7 +404,7 @@ function TarjetaEvento({
                 text-[22px]
                 font-medium
                 leading-tight
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-[25px]
               "
             >
@@ -435,7 +436,7 @@ function TarjetaEvento({
           gap-3
           border
           border-[#B59A60]
-          bg-[#344B60]
+          bg-[#142B49]
           px-6
           py-3.5
           text-[10px]
@@ -445,7 +446,7 @@ function TarjetaEvento({
           text-white
           transition-colors
           duration-300
-          hover:bg-[#456078]
+          hover:bg-[#203D60]
           sm:px-8
         "
         style={{
@@ -482,7 +483,7 @@ export default function DireccionEvento() {
         isolate
         w-full
         overflow-hidden
-        bg-[#87A9C4]
+        bg-[#E8DFD0]
         px-4
         py-12
         sm:px-8
@@ -504,7 +505,7 @@ export default function DireccionEvento() {
           mx-auto
           max-w-6xl
           border
-          border-[#E8D19A]
+          border-[#B59A60]
           px-4
           py-12
           sm:px-8
@@ -559,7 +560,7 @@ export default function DireccionEvento() {
               font-medium
               uppercase
               tracking-[0.35em]
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[11px]
             "
             style={{
@@ -577,7 +578,7 @@ export default function DireccionEvento() {
               text-[2.7rem]
               font-normal
               leading-none
-              text-[#344B60]
+              text-[#142B49]
               sm:text-5xl
               md:text-6xl
             "
@@ -616,7 +617,7 @@ export default function DireccionEvento() {
               font-medium
               uppercase
               tracking-[0.4em]
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[14px]
             "
             style={{
@@ -642,7 +643,7 @@ export default function DireccionEvento() {
               className="
                 h-px
                 w-10
-                bg-[#E8D19A]
+                bg-[#B59A60]
                 sm:w-24
               "
             />
@@ -652,7 +653,7 @@ export default function DireccionEvento() {
                 text-[105px]
                 font-normal
                 leading-none
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-[125px]
                 md:text-[145px]
               "
@@ -664,7 +665,7 @@ export default function DireccionEvento() {
               className="
                 h-px
                 w-10
-                bg-[#E8D19A]
+                bg-[#B59A60]
                 sm:w-24
               "
             />
@@ -679,7 +680,7 @@ export default function DireccionEvento() {
               font-medium
               uppercase
               tracking-[0.3em]
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[25px]
             "
           >
@@ -693,7 +694,7 @@ export default function DireccionEvento() {
               mt-2
               text-[26px]
               tracking-[0.25em]
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[32px]
             "
           >
@@ -711,7 +712,7 @@ export default function DireccionEvento() {
               text-[21px]
               italic
               leading-relaxed
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[24px]
             "
           >

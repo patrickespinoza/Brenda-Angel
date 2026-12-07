@@ -8,15 +8,15 @@ import {
 } from "lucide-react";
 
 // ==========================================
-// PALETA CLÁSICO CELESTIAL
+// PALETA BEIGE, AZUL MARINO Y DORADO
 // ==========================================
 
 const COLORES = {
+  beige: "#E8DFD0",
   perla: "#F5F2EB",
-  azul: "#87A9C4",
-  azulProfundo: "#344B60",
+  azulProfundo: "#142B49",
   dorado: "#B59A60",
-  doradoClaro: "#E8D19A",
+  doradoClaro: "#B59A60",
 };
 
 // ==========================================
@@ -144,7 +144,7 @@ function Divisor({ pequeno = false }) {
     >
       <span
         className={`
-          h-px bg-[#E8D19A]
+          h-px bg-[#B59A60]
           ${pequeno ? "w-8" : "w-14 sm:w-24"}
         `}
       />
@@ -154,13 +154,13 @@ function Divisor({ pequeno = false }) {
           h-[7px]
           w-[7px]
           rotate-45
-          bg-[#E8D19A]
+          bg-[#B59A60]
         "
       />
 
       <span
         className={`
-          h-px bg-[#E8D19A]
+          h-px bg-[#B59A60]
           ${pequeno ? "w-8" : "w-14 sm:w-24"}
         `}
       />
@@ -180,7 +180,7 @@ export default function ItinerarioPremium() {
         isolate
         w-full
         overflow-hidden
-        bg-[#87A9C4]
+        bg-[#E8DFD0]
         px-4
         py-12
         sm:px-8
@@ -203,7 +203,7 @@ export default function ItinerarioPremium() {
           w-full
           max-w-6xl
           border
-          border-[#E8D19A]
+          border-[#B59A60]
           px-4
           py-12
           sm:px-8
@@ -221,7 +221,7 @@ export default function ItinerarioPremium() {
             absolute
             inset-[5px]
             border
-            border-[#E8D19A]/60
+            border-[#B59A60]/60
           "
         />
 
@@ -262,7 +262,7 @@ export default function ItinerarioPremium() {
               font-medium
               uppercase
               tracking-[0.3em]
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[11px]
               sm:tracking-[0.4em]
             "
@@ -281,7 +281,7 @@ export default function ItinerarioPremium() {
               text-[3rem]
               font-normal
               leading-none
-              text-[#344B60]
+              text-[#142B49]
               sm:text-6xl
               md:text-7xl
             "
@@ -305,7 +305,7 @@ export default function ItinerarioPremium() {
               text-lg
               italic
               leading-relaxed
-              text-[#344B60]
+              text-[#142B49]
               sm:text-xl
               md:text-2xl
             "
@@ -418,7 +418,7 @@ export default function ItinerarioPremium() {
                         text-[2rem]
                         font-normal
                         leading-none
-                        text-[#344B60]
+                        text-[#142B49]
                         sm:text-5xl
                         md:text-6xl
                       "
@@ -433,7 +433,7 @@ export default function ItinerarioPremium() {
                         font-medium
                         uppercase
                         tracking-[0.2em]
-                        text-[#344B60]
+                        text-[#142B49]
                         sm:mt-3
                         sm:text-[11px]
                       "
@@ -529,7 +529,7 @@ export default function ItinerarioPremium() {
                           text-[1.8rem]
                           font-normal
                           leading-tight
-                          text-[#344B60]
+                          text-[#142B49]
                           sm:text-4xl
                           md:text-[2.8rem]
                         "
@@ -545,7 +545,7 @@ export default function ItinerarioPremium() {
                           max-w-lg
                           text-base
                           leading-relaxed
-                          text-[#344B60]
+                          text-[#142B49]
                           sm:mt-3
                           sm:text-lg
                           md:text-xl
@@ -598,7 +598,7 @@ export default function ItinerarioPremium() {
               font-medium
               uppercase
               tracking-[0.35em]
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[11px]
             "
             style={{
@@ -614,7 +614,7 @@ export default function ItinerarioPremium() {
               text-[25px]
               italic
               leading-tight
-              text-[#344B60]
+              text-[#142B49]
               sm:text-[30px]
               md:text-[34px]
             "
@@ -629,7 +629,7 @@ export default function ItinerarioPremium() {
               mt-7
               text-[48px]
               leading-none
-              text-[#F5F2EB]
+              text-[#142B49]
               sm:text-[58px]
             "
             style={{

@@ -19,7 +19,7 @@ const fadeUp = {
 
 export default function Regalos() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#7896B0] px-5 py-16 sm:px-8 md:py-24">
+    <section className="relative w-full overflow-hidden bg-[#E8DFD0] px-5 py-16 sm:px-8 md:py-24">
 
       {/* CONTENEDOR PRINCIPAL */}
       <motion.div
@@ -27,23 +27,23 @@ export default function Regalos() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
-        className="relative mx-auto flex w-full max-w-4xl flex-col items-center border border-[#D8BD82] px-7 py-14 text-center sm:px-12 md:py-20"
+        className="relative mx-auto flex w-full max-w-4xl flex-col items-center border border-[#B59A60] px-7 py-14 text-center sm:px-12 md:py-20"
       >
 
         {/* MARCO INTERIOR */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2 border border-[#D8BD82]/60"
+          className="pointer-events-none absolute inset-2 border border-[#B59A60]/60"
         />
 
         {/* ESQUINAS DECORATIVAS */}
-        <span className="absolute left-2 top-2 h-6 w-6 border-l-2 border-t-2 border-[#D8BD82]" />
+        <span className="absolute left-2 top-2 h-6 w-6 border-l-2 border-t-2 border-[#B59A60]" />
 
-        <span className="absolute right-2 top-2 h-6 w-6 border-r-2 border-t-2 border-[#D8BD82]" />
+        <span className="absolute right-2 top-2 h-6 w-6 border-r-2 border-t-2 border-[#B59A60]" />
 
-        <span className="absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#D8BD82]" />
+        <span className="absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#B59A60]" />
 
-        <span className="absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#D8BD82]" />
+        <span className="absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#B59A60]" />
 
         {/* ICONO DE REGALO */}
         <motion.div
@@ -51,22 +51,22 @@ export default function Regalos() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex h-20 w-20 items-center justify-center rounded-full border border-[#D8BD82] bg-[#F7F4EE] sm:h-24 sm:w-24"
+          className="flex h-20 w-20 items-center justify-center rounded-full border border-[#B59A60] bg-[#F5F2EB] sm:h-24 sm:w-24"
         >
           <Gift
             size={36}
             strokeWidth={1.2}
-            className="text-[#B89B5E]"
+            className="text-[#B59A60]"
           />
         </motion.div>
 
         {/* DIVISOR SUPERIOR */}
         <div className="mt-8 flex items-center justify-center gap-4">
-          <span className="h-px w-12 bg-[#D8BD82] sm:w-20" />
+          <span className="h-px w-12 bg-[#B59A60] sm:w-20" />
 
-          <span className="h-2 w-2 rotate-45 border border-[#D8BD82]" />
+          <span className="h-2 w-2 rotate-45 border border-[#B59A60]" />
 
-          <span className="h-px w-12 bg-[#D8BD82] sm:w-20" />
+          <span className="h-px w-12 bg-[#B59A60] sm:w-20" />
         </div>
 
         {/* FRASE PRINCIPAL */}
@@ -85,7 +85,7 @@ export default function Regalos() {
             font-normal
             italic
             leading-snug
-            text-[#F7F4EE]
+            text-[#142B49]
             sm:text-4xl
             md:text-5xl
           "
@@ -95,11 +95,11 @@ export default function Regalos() {
 
         {/* ORNAMENTO INFERIOR */}
         <div className="mt-9 flex items-center justify-center gap-3">
-          <span className="h-px w-8 bg-[#D8BD82]" />
+          <span className="h-px w-8 bg-[#B59A60]" />
 
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#D8BD82]" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#B59A60]" />
 
-          <span className="h-px w-8 bg-[#D8BD82]" />
+          <span className="h-px w-8 bg-[#B59A60]" />
         </div>
 
       </motion.div>

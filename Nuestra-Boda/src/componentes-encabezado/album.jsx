@@ -22,13 +22,13 @@ const CONFIG_ALBUM = {
 };
 
 // ==========================================
-// PALETA CLÁSICO CELESTIAL
+// PALETA BEIGE, AZUL MARINO Y DORADO
 // ==========================================
 
 const COLORES = {
+  beige: "#E8DFD0",
   perla: "#F5F2EB",
-  azul: "#87A9C4",
-  azulProfundo: "#344B60",
+  azulProfundo: "#142B49",
   dorado: "#B59A60",
   doradoClaro: "#E8D19A",
 };
@@ -233,7 +233,7 @@ export default function AlbumCompartido() {
           isolate
           w-full
           overflow-hidden
-          bg-[#F5F2EB]
+          bg-[#E8DFD0]
           px-4
           py-12
           sm:px-8
@@ -316,7 +316,7 @@ export default function AlbumCompartido() {
                 font-medium
                 uppercase
                 tracking-[0.3em]
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-[11px]
               "
               style={{
@@ -332,7 +332,7 @@ export default function AlbumCompartido() {
                 text-[2.7rem]
                 font-normal
                 leading-none
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-5xl
                 md:text-6xl
               "
@@ -351,7 +351,7 @@ export default function AlbumCompartido() {
                 text-lg
                 italic
                 leading-relaxed
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-xl
                 md:text-2xl
               "
@@ -404,7 +404,7 @@ export default function AlbumCompartido() {
                 overflow-hidden
                 border-b
                 border-[#B59A60]
-                bg-[#87A9C4]
+                bg-[#E8DFD0]
                 md:border-b-0
                 md:border-r
               "
@@ -455,7 +455,7 @@ export default function AlbumCompartido() {
                   relative
                   border-t
                   border-[#B59A60]
-                  bg-[#344B60]
+                  bg-[#E8DFD0]
                   px-4
                   py-4
                   text-center
@@ -466,7 +466,7 @@ export default function AlbumCompartido() {
                     text-[9px]
                     uppercase
                     tracking-[0.3em]
-                    text-[#F5F2EB]
+                    text-[#142B49]
                     sm:text-[11px]
                   "
                   style={{
@@ -525,7 +525,7 @@ export default function AlbumCompartido() {
                   font-medium
                   uppercase
                   tracking-[0.3em]
-                  text-[#344B60]
+                  text-[#142B49]
                   sm:text-[11px]
                 "
                 style={{
@@ -542,7 +542,7 @@ export default function AlbumCompartido() {
                   text-[2.5rem]
                   font-normal
                   leading-tight
-                  text-[#344B60]
+                  text-[#142B49]
                   sm:text-5xl
                 "
               >
@@ -559,7 +559,7 @@ export default function AlbumCompartido() {
                   max-w-sm
                   text-lg
                   leading-relaxed
-                  text-[#344B60]
+                  text-[#142B49]
                   sm:text-xl
                 "
               >
@@ -585,18 +585,17 @@ export default function AlbumCompartido() {
                   gap-3
                   border
                   border-[#B59A60]
-                  bg-[#87A9C4]
+                  bg-[#142B49]
                   px-7
                   py-4
                   text-[10px]
                   font-medium
                   uppercase
                   tracking-[0.25em]
-                  text-[#344B60]
+                  text-[#F5F2EB]
                   transition-colors
                   duration-300
-                  hover:bg-[#344B60]
-                  hover:text-[#F5F2EB]
+                  hover:bg-[#203D60]
                 "
                 style={{
                   fontFamily:
@@ -609,6 +608,7 @@ export default function AlbumCompartido() {
                   size={17}
                   strokeWidth={1.5}
                   className="
+                    text-[#E8D19A]
                     transition-transform
                     duration-300
                     group-hover:-translate-y-0.5
@@ -645,7 +645,7 @@ export default function AlbumCompartido() {
                 mt-5
                 text-xl
                 italic
-                text-[#344B60]
+                text-[#142B49]
                 sm:text-2xl
               "
             >
@@ -657,7 +657,7 @@ export default function AlbumCompartido() {
                 mt-6
                 text-[48px]
                 leading-none
-                text-[#B59A60]
+                text-[#142B49]
                 sm:text-[58px]
               "
               style={{
@@ -690,7 +690,7 @@ export default function AlbumCompartido() {
               items-center
               justify-center
               overflow-y-auto
-              bg-[#344B60]/75
+              bg-[#142B49]/75
               px-4
               py-5
             "
@@ -780,10 +780,10 @@ export default function AlbumCompartido() {
                   rounded-full
                   border
                   border-[#B59A60]
-                  bg-[#F5F2EB]
-                  text-[#344B60]
+                  bg-[#E8DFD0]
+                  text-[#142B49]
                   transition-colors
-                  hover:bg-[#344B60]
+                  hover:bg-[#142B49]
                   hover:text-[#F5F2EB]
                 "
               >
@@ -834,7 +834,7 @@ export default function AlbumCompartido() {
                     text-[9px]
                     uppercase
                     tracking-[0.3em]
-                    text-[#344B60]
+                    text-[#142B49]
                   "
                   style={{
                     fontFamily:
@@ -850,7 +850,7 @@ export default function AlbumCompartido() {
                     mt-3
                     text-4xl
                     font-normal
-                    text-[#344B60]
+                    text-[#142B49]
                   "
                 >
                   Álbum compartido
@@ -870,7 +870,7 @@ export default function AlbumCompartido() {
                       text-[9px]
                       uppercase
                       tracking-[0.3em]
-                      text-[#344B60]
+                      text-[#142B49]
                     "
                     style={{
                       fontFamily:
@@ -884,7 +884,7 @@ export default function AlbumCompartido() {
                     className="
                       mt-2
                       text-3xl
-                      text-[#344B60]
+                      text-[#142B49]
                     "
                   >
                     {CONFIG_ALBUM.aplicacion}
@@ -902,17 +902,16 @@ export default function AlbumCompartido() {
                       gap-2
                       border
                       border-[#B59A60]
-                      bg-[#87A9C4]
+                      bg-[#142B49]
                       px-6
                       py-3
                       text-[10px]
                       font-medium
                       uppercase
                       tracking-[0.2em]
-                      text-[#344B60]
+                      text-[#F5F2EB]
                       transition-colors
-                      hover:bg-[#344B60]
-                      hover:text-[#F5F2EB]
+                      hover:bg-[#203D60]
                     "
                     style={{
                       fontFamily:
@@ -924,6 +923,7 @@ export default function AlbumCompartido() {
                     <ArrowUpRight
                       size={15}
                       strokeWidth={1.5}
+                      className="text-[#E8D19A]"
                     />
                   </a>
                 </div>
@@ -938,7 +938,7 @@ export default function AlbumCompartido() {
                       text-[9px]
                       uppercase
                       tracking-[0.3em]
-                      text-[#344B60]
+                      text-[#142B49]
                     "
                     style={{
                       fontFamily:
@@ -970,7 +970,7 @@ export default function AlbumCompartido() {
                         font-mono
                         text-base
                         tracking-[0.1em]
-                        text-[#344B60]
+                        text-[#142B49]
                         sm:text-lg
                       "
                     >
@@ -992,10 +992,11 @@ export default function AlbumCompartido() {
                         justify-center
                         border
                         border-[#B59A60]
-                        bg-[#F5F2EB]
-                        text-[#344B60]
+                        bg-[#E8DFD0]
+                        text-[#142B49]
                         transition-colors
-                        hover:bg-[#87A9C4]
+                        hover:bg-[#142B49]
+                        hover:text-[#F5F2EB]
                       "
                     >
                       {copiado ? (
@@ -1018,7 +1019,7 @@ export default function AlbumCompartido() {
                       mt-2
                       min-h-[20px]
                       text-sm
-                      text-[#344B60]
+                      text-[#142B49]
                     "
                   >
                     {copiado
@@ -1071,7 +1072,7 @@ export default function AlbumCompartido() {
                     text-lg
                     italic
                     leading-relaxed
-                    text-[#344B60]
+                    text-[#142B49]
                   "
                 >
                   Escanea el código QR o utiliza la
@@ -1086,7 +1087,7 @@ export default function AlbumCompartido() {
                     mt-5
                     text-[42px]
                     leading-none
-                    text-[#B59A60]
+                    text-[#142B49]
                   "
                   style={{
                     fontFamily:

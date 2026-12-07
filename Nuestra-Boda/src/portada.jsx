@@ -88,7 +88,7 @@ export default function Portada({
           w-full
           object-cover
           object-[center_50%]
-          md:object-[center_10%]
+          md:object-[center_40%]
         "
         initial={{
           opacity: 0,

@@ -6,11 +6,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 // ==========================================
 
 const images = [
-  "/Carrusel01v.jpeg",
+  "/Carrusel01vv.jpeg",
   "/Carrusel02.jpeg",
   "/Carrusel03.jpeg",
   "/Carrusel04.jpeg",
   "/Carrusel05.png",
+  "/Carrusel06.jpg",
 ];
 
 // ==========================================
